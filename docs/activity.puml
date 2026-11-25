@@ -2,24 +2,47 @@
 @startuml
 start
 
+:Load saved orders;
 :Display main menu;
-:Select operation;
 
-if (Add order?) then (Yes)
-    :Enter customer information;
-    :Create materials;
-    :Calculate total cost;
-    :Save order;
-elseif (Search order?) then (Yes)
-    :Enter customer name;
-    :Search orders;
-elseif (Delete order?) then (Yes)
-    :Enter order ID;
-    :Delete order;
-else (Other operation)
-    :Perform selected operation;
-endif
+while (Exit selected?) is (No)
+    :Select operation;
 
-:Return to main menu;
+    switch (Selected operation?)
+        case (Add order)
+            :Enter customer information;
+            :Enter materials;
+            :Calculate total cost;
+            :Create order;
+            :Save orders;
+
+        case (Show all orders)
+            :Display all orders;
+
+        case (Search order)
+            :Enter customer name;
+            :Search orders;
+            :Display results;
+
+        case (Filter by status)
+            :Select order status;
+            :Filter orders;
+            :Display results;
+
+        case (Edit order)
+            :Enter order ID;
+            :Update order materials;
+            :Save orders;
+
+        case (Delete order)
+            :Enter order ID;
+            :Delete order;
+            :Save orders;
+    endswitch
+
+    :Display main menu;
+endwhile (Yes)
+
+:Exit application;
 stop
 @enduml

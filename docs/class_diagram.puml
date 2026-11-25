@@ -1,11 +1,13 @@
 
 @startuml
+
 class Customer {
     +customer_id
     +name
     +phone
     +email
     +get_info()
+    +__str__()
 }
 
 class Material {
@@ -16,12 +18,14 @@ class Material {
 }
 
 class Order {
+    +STATUSES
     +order_id
     +customer
     +materials
     +status
     +calculate_total()
     +update_status()
+    +get_info()
 }
 
 class OrderService {
@@ -35,7 +39,16 @@ class OrderService {
     +search_orders()
 }
 
+class Storage {
+    +save_orders()
+    +load_orders()
+}
+
 Customer "1" -- "*" Order
 Order "*" -- "*" Material
 OrderService "1" o-- "*" Order
+Storage ..> Order
+Storage ..> Customer
+Storage ..> Material
+
 @enduml
