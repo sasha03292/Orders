@@ -1,4 +1,15 @@
+
+# Virtual environment
 .venv/
+
+# Python cache
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+structure.txt
+structure_clean.txt
