@@ -1,0 +1,22 @@
+
+@startuml
+left to right direction
+
+actor Customer
+
+rectangle "Orders Management System" {
+    usecase "Add order" as UC1
+    usecase "Show all orders" as UC2
+    usecase "Search order" as UC3
+    usecase "Filter by status" as UC4
+    usecase "Delete order" as UC5
+    usecase "Calculate total cost" as UC6
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+UC1 --> UC6
+@enduml

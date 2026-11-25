@@ -1,0 +1,19 @@
+[
+    {
+        "order_id": 1,
+        "customer": {
+            "customer_id": 1,
+            "name": "Alex",
+            "phone": "777123456",
+            "email": "alex@gmail.com"
+        },
+        "materials": [
+            {
+                "material_id": 1,
+                "name": "Wood",
+                "price": 1500.0
+            }
+        ],
+        "status": "New"
+    }
+]

@@ -1,0 +1,41 @@
+
+@startuml
+class Customer {
+    +customer_id
+    +name
+    +phone
+    +email
+    +get_info()
+}
+
+class Material {
+    +material_id
+    +name
+    +price
+    +get_info()
+}
+
+class Order {
+    +order_id
+    +customer
+    +materials
+    +status
+    +calculate_total()
+    +update_status()
+}
+
+class OrderService {
+    +orders
+    +add_order()
+    +get_orders()
+    +find_order()
+    +delete_order()
+    +update_order()
+    +filter_by_status()
+    +search_orders()
+}
+
+Customer "1" -- "*" Order
+Order "*" -- "*" Material
+OrderService "1" o-- "*" Order
+@enduml

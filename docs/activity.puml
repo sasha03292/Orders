@@ -1,0 +1,25 @@
+
+@startuml
+start
+
+:Display main menu;
+:Select operation;
+
+if (Add order?) then (Yes)
+    :Enter customer information;
+    :Create materials;
+    :Calculate total cost;
+    :Save order;
+elseif (Search order?) then (Yes)
+    :Enter customer name;
+    :Search orders;
+elseif (Delete order?) then (Yes)
+    :Enter order ID;
+    :Delete order;
+else (Other operation)
+    :Perform selected operation;
+endif
+
+:Return to main menu;
+stop
+@enduml
