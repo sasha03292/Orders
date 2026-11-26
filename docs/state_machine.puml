@@ -1,0 +1,16 @@
+
+@startuml
+title Order Status State Machine
+
+[*] --> New
+
+New --> "In Progress" : Start production
+New --> Cancelled : Cancel order
+
+"In Progress" --> Completed : Finish production
+"In Progress" --> Cancelled : Cancel order
+
+Completed --> [*]
+Cancelled --> [*]
+
+@enduml

@@ -1,6 +1,12 @@
-
 class Order:
     STATUSES = ["New", "In Progress", "Completed", "Cancelled"]
+
+    ALLOWED_TRANSITIONS = {
+        "New": ["In Progress", "Cancelled"],
+        "In Progress": ["Completed", "Cancelled"],
+        "Completed": [],
+        "Cancelled": [],
+    }
 
     def __init__(self, order_id, customer, materials):
         self.order_id = order_id
@@ -14,6 +20,17 @@ class Order:
     def update_status(self, new_status):
         if new_status not in self.STATUSES:
             raise ValueError("Invalid order status")
+
+        if new_status == self.status:
+            return
+
+        allowed_statuses = self.ALLOWED_TRANSITIONS[self.status]
+
+        if new_status not in allowed_statuses:
+            raise ValueError(
+                f"Cannot change status from {self.status} to {new_status}"
+            )
+
         self.status = new_status
 
     def get_info(self):
